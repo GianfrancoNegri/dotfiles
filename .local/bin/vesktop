@@ -1,0 +1,8 @@
+#!/bin/bash
+exec /usr/bin/vesktop \
+  --js-flags="--max-old-space-size=256 --optimize-for-size" \
+  --disable-gpu-shader-disk-cache \
+  --disable-background-networking \
+  --disable-features=HardwareMediaKeyHandling,MediaRouter \
+  --process-per-site \
+  "$@"

@@ -1,0 +1,69 @@
+(defvar ws_list "[1,2,3,4,5]")
+(deflisten ws_activo :initial "1" "bash ~/.config/eww/scripts/ws-activo.sh")
+(deflisten current-mode :initial "default" "~/.config/eww/scripts/i3-mode.sh")
+(deflisten musica :initial "Sin música" "bash ~/.config/eww/scripts/musica.sh")
+
+(defwidget mode-indicator []
+  (box :class "mode-indicator" :valign "center" :vexpand false :visible {current-mode != "default"}
+    (label :class "indicator-i3" :text "${current-mode}")))
+
+(defwidget workspaces_widget []
+  (box :class "i3-section" :spacing 6 :valign "center" :vexpand false
+    (for num in ws_list
+      (button
+        :class "ws-btn ${ws_activo == num ? "focused" : ""}"
+        :onclick "i3-msg 'workspace number ${num}'"
+        "${num}"))))
+
+(defwidget bar-widget []
+  (centerbox :class "bar-container" :orientation "h" :valign "center" :vexpand false
+    (box :class "bar-section-left" :orientation "h" :space-evenly false :halign "start" :spacing 10 :valign "center" :vexpand false
+      (eventbox :onclick "rofi -no-config -show drun -show-icons -p '' -theme ~/.config/rofi/launcher.rasi &" :cursor "pointer"
+        (label :class "arch-logo" :text ""))
+      (workspaces_widget)
+      (mode-indicator))
+
+    (box :class "bar-section-center" :orientation "h" :halign "center" :space-evenly false :valign "center" :vexpand false
+      (eventbox :onclick "playerctl -p spotatui play-pause &" :cursor "pointer"
+        (box :class "windows-center-bar" :orientation "h" :halign "center" :space-evenly false :valign "center" :vexpand false
+          (label :class "icon-center-bar" :text " ")
+          (label :class "center-text" :text musica))))
+
+    (box :class "bar-section-right" :orientation "h" :space-evenly false :halign "end" :spacing 6 :valign "center" :vexpand false
+      (box :class "system-tray-bar" :valign "center" :vexpand false
+        (systray :icon-size 12 :spacing 8))
+
+      (eventbox :onclick "~/.local/bin/control.sh &" :cursor "pointer"
+        (box :class "status-section-right" :orientation "h" :space-evenly false :spacing 10 :valign "center" :vexpand false
+          (label :class "right-icon" :text "")
+          (label :class "right-icon" :text "")
+          (label :class "right-icon" :text "")))
+
+      (eventbox :onclick "~/.local/bin/procesos.sh &" :cursor "pointer"
+        (box :class "status-section-right" :orientation "h" :space-evenly false :spacing 14 :valign "center" :vexpand false
+          (box :orientation "h" :space-evenly false :spacing 4
+            (label :class "right-icon" :text "")
+            (label :class "right-text" :text "${round(EWW_CPU.avg, 0)}%"))
+          (box :orientation "h" :space-evenly false :spacing 4
+            (label :class "right-icon" :text "")
+            (label :class "right-text" :text "${round(EWW_RAM.used_mem / 1073741824, 1)}G"))
+          (box :orientation "h" :space-evenly false :spacing 4
+            (label :class "right-icon" :text "")
+            (label :class "right-text" :text "${round(EWW_DISK['/'].free / 1073741824, 0)}G"))))
+
+      (box :class "time-bar" :orientation "h" :space-evenly false :spacing 4 :valign "center" :vexpand false
+        (label :class "time-icon" :text " ")
+        (label :class "time-text" :text "${HORA_BAR} • ${FECHA_BAR}"))
+
+      (eventbox :onclick "~/.local/bin/powermenu.sh &" :cursor "pointer"
+        (box :class "panel-bar" :orientation "h" :space-evenly false :valign "center" :vexpand false
+          (label :class "time-text" :text " "))))))
+
+(defwindow bar
+  :monitor 0
+  :geometry (geometry :x "0%" :y "0px" :width "100%" :height "35px" :anchor "top center")
+  :stacking "fg"
+  :reserve (struts :distance "40px" :side "top")
+  :windowtype "dock"
+  :wm-ignore false
+  (bar-widget))

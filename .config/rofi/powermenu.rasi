@@ -1,0 +1,56 @@
+configuration {
+    location: 0;
+}
+
+* {
+    bg: #161320;
+    line: #45475a;
+    purple: #cba6f7;
+    background-color: @bg;
+    text-color: @purple;
+}
+
+window {
+    background-color: @bg;
+    border: 2px solid;
+    border-color: @purple;
+    border-radius: 50px;
+    width: 520px;
+}
+
+mainbox {
+    background-color: @bg;
+    children: [ listview ];
+    padding: 28px 35px;
+}
+
+listview {
+    background-color: @bg;
+    layout: vertical;
+    columns: 5;
+    lines: 1;
+    spacing: 25px;
+    fixed-height: true;
+    fixed-columns: true;
+}
+
+element {
+    background-color: @bg;
+    text-color: @line;
+    orientation: vertical;
+    padding: 10px 0px;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+    font: "JetBrainsMono Nerd Font 26";
+    expand: true;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+
+element selected {
+    background-color: @bg;
+    text-color: @purple;
+}

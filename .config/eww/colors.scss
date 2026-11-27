@@ -1,0 +1,130 @@
+$wallpaper: "~/.config/wallpaper/eink.jpg";
+$source-color: #cba6f7;
+
+$background: #161320;
+$foreground: #ffffff;
+$cursor: #cba6f7;
+
+// PRIMARY (Morado brillante)
+$primary: #cba6f7;
+$on-primary: #161320;
+$primary-container: #2a1f3d;
+$on-primary-container: #ffffff;
+$primary-fixed: #cba6f7;
+$primary-fixed-dim: #a682d8;
+$on-primary-fixed: #161320;
+$on-primary-fixed-variant: #2a1f3d;
+
+// SECONDARY (Lila suave)
+$secondary: #b48ead;
+$on-secondary: #161320;
+$secondary-container: #241b35;
+$on-secondary-container: #ffffff;
+$secondary-fixed: #d8c2f8;
+$secondary-fixed-dim: #b48ead;
+$on-secondary-fixed: #161320;
+$on-secondary-fixed-variant: #3b2d54;
+
+// TERTIARY
+$tertiary: #9e8ab8;
+$on-tertiary: #161320;
+$tertiary-container: #2a1f3d;
+$on-tertiary-container: #ffffff;
+$tertiary-fixed: #cba6f7;
+$tertiary-fixed-dim: #9e8ab8;
+$on-tertiary-fixed: #161320;
+$on-tertiary-fixed-variant: #463566;
+
+// ERROR
+$error: #f38ba8;
+$on-error: #161320;
+$error-container: #4a2030;
+$on-error-container: #f7dede;
+
+// SURFACE (Fondos y pastillas morado oscuro)
+$surface: #161320;
+$on-surface: #ffffff;
+$surface-variant: #2a1f3d;
+$on-surface-variant: #d8c2f8;
+$surface-dim: #110e1a;
+$surface-bright: #36284f;
+$surface-container-lowest: #110e1a;
+$surface-container-low: #1b1629;
+$surface-container: #241b35;
+$surface-container-high: #2a1f3d;
+$surface-container-highest: #36284f;
+
+// OUTLINE
+$outline: #6c568c;
+$outline-variant: #3b2d54;
+
+// INVERSE
+$inverse-surface: #ffffff;
+$inverse-on-surface: #161320;
+$inverse-primary: #cba6f7;
+
+// SHADOW
+$shadow: rgba(0,0,0,.45);
+$scrim: rgba(0,0,0,.60);
+
+// TERMINAL
+$color0:  #161320;
+$color1:  #f38ba8;
+$color2:  #a6e3a1;
+$color3:  #f9e2af;
+$color4:  #cba6f7;
+$color5:  #f5c2e7;
+$color6:  #94e2d5;
+$color7:  #ffffff;
+$color8:  #463566;
+$color9:  #f38ba8;
+$color10: #a6e3a1;
+$color11: #f9e2af;
+$color12: #cba6f7;
+$color13: #f5c2e7;
+$color14: #94e2d5;
+$color15: #ffffff;
+
+$m3-colors: (
+  "primary": $primary,
+  "on-primary": $on-primary,
+  "primary-container": $primary-container,
+  "on-primary-container": $on-primary-container,
+  "secondary": $secondary,
+  "on-secondary": $on-secondary,
+  "secondary-container": $secondary-container,
+  "on-secondary-container": $on-secondary-container,
+  "tertiary": $tertiary,
+  "on-tertiary": $on-tertiary,
+  "tertiary-container": $tertiary-container,
+  "on-tertiary-container": $on-tertiary-container,
+  "error": $error,
+  "on-error": $on-error,
+  "error-container": $error-container,
+  "on-error-container": $on-error-container,
+  "surface": $surface,
+  "on-surface": $on-surface,
+  "surface-variant": $surface-variant,
+  "on-surface-variant": $on-surface-variant,
+  "outline": $outline,
+  "outline-variant": $outline-variant
+);
+
+$terminal-colors: (
+  0: $color0,
+  1: $color1,
+  2: $color2,
+  3: $color3,
+  4: $color4,
+  5: $color5,
+  6: $color6,
+  7: $color7,
+  8: $color8,
+  9: $color9,
+  10: $color10,
+  11: $color11,
+  12: $color12,
+  13: $color13,
+  14: $color14,
+  15: $color15
+);

@@ -1,0 +1,84 @@
+* {
+    bg: #161320;
+    card: #241b35;
+    fg: #ffffff;
+    accent: #cba6f7;
+    normal-background: transparent;
+    alternate-normal-background: transparent;
+    normal-foreground: @fg;
+    alternate-normal-foreground: @fg;
+    selected-normal-background: @accent;
+    selected-normal-foreground: #161320;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 640px;
+    background-color: @bg;
+    border: 2px solid;
+    border-color: @accent;
+    border-radius: 22px;
+    padding: 24px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 18px;
+}
+
+inputbar {
+    background-color: @card;
+    border: 1px solid;
+    border-color: #3b2d54;
+    border-radius: 14px;
+    padding: 12px 16px;
+    children: [ prompt, entry ];
+    spacing: 12px;
+}
+
+prompt {
+    text-color: @accent;
+    font: "JetBrainsMono Nerd Font 13";
+}
+
+entry {
+    placeholder: "Buscar aplicación...";
+    placeholder-color: #7f6b9e;
+    text-color: @fg;
+}
+
+listview {
+    columns: 4;
+    lines: 2;
+    spacing: 14px;
+    cycle: true;
+    dynamic: true;
+    layout: vertical;
+}
+
+element {
+    orientation: vertical;
+    background-color: @card;
+    border-radius: 16px;
+    padding: 16px 10px;
+    spacing: 10px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: #161320;
+}
+
+element-icon {
+    size: 42px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    text-color: inherit;
+    font: "JetBrainsMono Nerd Font 10";
+}

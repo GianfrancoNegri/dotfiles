@@ -1,0 +1,74 @@
+* {
+    bg: #161320;
+    bg-alt: #1e1e2e;
+    fg: #cdd6f4;
+    accent: #cba6f7;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    location: center;
+    anchor: center;
+    fullscreen: false;
+    width: 780px;
+    background-color: @bg;
+    border: 2px solid;
+    border-color: @accent;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 15px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius: 10px;
+    padding: 10px 14px;
+    children: [ prompt, entry ];
+    spacing: 10px;
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Buscar...";
+    placeholder-color: #6c7086;
+}
+
+listview {
+    columns: 3;
+    lines: 2;
+    spacing: 14px;
+    cycle: true;
+    dynamic: true;
+    layout: vertical;
+}
+
+element {
+    orientation: vertical;
+    background-color: @bg-alt;
+    border-radius: 12px;
+    padding: 12px;
+    spacing: 8px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: #11111b;
+}
+
+element-icon {
+    size: 160px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    text-color: inherit;
+}

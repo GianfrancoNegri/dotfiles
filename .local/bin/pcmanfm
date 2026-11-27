@@ -1,0 +1,2 @@
+#!/bin/bash
+GTK_THEME="catppuccin-mocha-blue-standard+default" exec /usr/bin/pcmanfm "$@"

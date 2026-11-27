@@ -1,0 +1,6 @@
+#!/bin/bash
+exec /usr/bin/freetube \
+  --js-flags="--max-old-space-size=256 --optimize-for-size" \
+  --disable-gpu-shader-disk-cache \
+  --process-per-site \
+  "$@"
